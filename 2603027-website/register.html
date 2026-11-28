@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form | Muhammad Mubashir Jadoon</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f9f4;
+      margin: 20px;
+    }
+
+    h1 {
+      color: #1a5c2e;
+      text-align: center;
+    }
+
+    fieldset {
+      background-color: #ffffff;
+      border: 2px solid #1a5c2e;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 15px;
+    }
+
+    legend {
+      color: #1a5c2e;
+      font-weight: bold;
+      padding: 0 8px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: inline-block;
+      min-width: 170px;
+      font-weight: bold;
+    }
+
+    .inline-label {
+      min-width: 0;
+      font-weight: normal;
+      margin-right: 12px;
+    }
+
+    button {
+      padding: 8px 16px;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Student Registration Form</h1>
+
+  <!-- Form: sends data to form_result.html using the GET method -->
+  <form action="form_result.html" method="get">
+
+     <a href="index.html">home</a>
+
+    <!-- ================= FIELDSET 1: Personal Information ================= -->
+    <fieldset>
+      <legend>Personal Information</legend>
+
+      <!-- 1. text -->
+      <div class="field">
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" maxlength="50" required>
+      </div>
+
+      <!-- 2. password -->
+      <div class="field">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Min 8 characters" minlength="8" maxlength="20" required>
+      </div>
+
+      <!-- 3. email -->
+      <div class="field">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+      </div>
+
+      <!-- 4. tel (pattern: 11 digits, e.g. 03001234567) -->
+      <div class="field">
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" placeholder="03001234567" pattern="[0-9]{11}" maxlength="11" required>
+      </div>
+
+      <!-- 5. date -->
+      <div class="field">
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" min="1990-01-01" max="2012-12-31" required>
+      </div>
+    
+
+      <!-- 6. radio buttons (same name, different ids) -->
+      <div class="field">
+        <label>Gender:</label>
+        <input type="radio" id="male" name="gender" value="male" required>
+        <label for="male" class="inline-label">Male</label>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female" class="inline-label">Female</label>
+        <input type="radio" id="other" name="gender" value="other">
+        <label for="other" class="inline-label">Other</label>
+      </div>
+
+    
+
+      <!-- 7. url -->
+      <div class="field">
+        <label for="website">Personal Website:</label>
+        <input type="url" id="website" name="website" placeholder="https://www.example.com">
+      </div>
+      
+
+      <!-- 8. color -->
+      <div class="field">
+        <label for="favcolor">Favorite Color:</label>
+        <input type="color" id="favcolor" name="favcolor" value="#1a5c2e">
+      </div>
+
+      <!-- 9. file -->
+      <div class="field">
+        <label for="photo">Upload Photo:</label>
+        <input type="file" id="photo" name="photo" accept="image/*" required>
+      </div>
+    </fieldset>
+
+    <!-- ================= FIELDSET 2: Academic Information ================= -->
+    <fieldset>
+      <legend>Academic Information</legend>
+
+      <!-- 10. text with readonly attribute -->
+      <div class="field">
+        <label for="rollno">Roll Number:</label>
+        <input type="text" id="rollno" name="rollno" value="2603027" readonly>
+      </div>
+
+      <!-- 11. number with min and max -->
+      <div class="field">
+        <label for="semester">Semester:</label>
+        <input type="number" id="semester" name="semester" min="1" max="8" value="1" required>
+      </div>
+
+      <!-- 12. range -->
+      <div class="field">
+        <label for="matric">Matric Percentage:</label>
+        <input type="range" id="matric" name="matric" min="0" max="100" value="80">
+      </div>
+
+      <!-- select with a pre-selected option -->
+      <div class="field">
+        <label for="program">Program:</label>
+        <select id="program" name="program" required>
+          <option value="bscs" selected>BSCS</option>
+          <option value="bsse">BSSE</option>
+          <option value="bsai">BSAI</option>
+          <option value="bsit">BSIT</option>
+        </select>
+      </div>
+
+      <!-- datalist: suggests city names while typing -->
+      <div class="field">
+        <label for="city">City:</label>
+        <input type="text" id="city" name="city" list="cities" placeholder="Start typing a city" maxlength="30" required>
+        <datalist id="cities">
+          <option value="Islamabad">
+          <option value="Rawalpindi">
+          <option value="Lahore">
+          <option value="Karachi">
+          <option value="Peshawar">
+          <option value="Quetta">
+        </datalist>
+      </div>
+
+      <!-- checkboxes -->
+      <div class="field">
+        <label>Interests:</label>
+        <input type="checkbox" id="web" name="interest" value="web" checked>
+        <label for="web" class="inline-label">Web Development</label>
+        <input type="checkbox" id="ai" name="interest" value="ai">
+        <label for="ai" class="inline-label">AI</label>
+        <input type="checkbox" id="games" name="interest" value="games">
+        <label for="games" class="inline-label">Game Development</label>
+      </div>
+
+      <!-- textarea -->
+      <div class="field">
+        <label for="about" style="vertical-align: top;">About Yourself:</label>
+        <textarea id="about" name="about" rows="4" cols="40" placeholder="Write a short introduction" maxlength="200" required></textarea>
+      </div>
+
+      <!-- confirmation checkbox (required) -->
+      <div class="field">
+        <input type="checkbox" id="agree" name="agree" value="yes" required>
+        <label for="agree" class="inline-label">I confirm that the above information is correct.</label>
+      </div>
+    </fieldset>
+
+    <!-- ================= Buttons ================= -->
+    <!-- Submit button -->
+    <button type="submit">Submit</button>
+
+    <!-- Reset button -->
+    <button type="reset">Reset</button>
+
+    <!-- Extra button: submits using POST and opens the result in a new tab -->
+    <button type="submit" formmethod="post" formtarget="_blank">Submit (POST in new tab)</button>
+
+  </form>
+
+  <p style="text-align: center;">
+    <a href="index.html">Back to Home Page</a> |
+    <a href="tables.html">Tables Page</a>
+  </p>
+
+</body>
+</html>
